@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d2d">
+  <meta name="description" content="Plataforma local de organização docente: turmas, chamadas, notas, aulas, avaliações e pareceres com IA.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Professor — Gestão Docente</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div><strong id="brandTitle">Professor</strong><small>Gestão docente</small></div>
+      </div>
+      <div class="profile-mini">
+        <div class="avatar">✦</div>
+        <div><strong id="teacherLabel">Professor(a)</strong><small id="schoolLabel">Minha escola</small></div>
+      </div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-page="today"><span>⌂</span> Hoje</button>
+        <button class="nav-link" data-page="week"><span>▦</span> Semana</button>
+        <button class="nav-link" data-page="classes"><span>♧</span> Turmas</button>
+        <button class="nav-link" data-page="plans"><span>▤</span> Planos e provas</button>
+        <button class="nav-link" data-page="reports"><span>✎</span> Pareceres <i id="reportBadge" class="nav-badge hidden">0</i></button>
+        <button class="nav-link" data-page="private"><span>◷</span> Particulares</button>
+        <button class="nav-link" data-page="documents"><span>▧</span> Documentos</button>
+        <button class="nav-link nav-create" data-page="create"><span>＋</span> Criar uma aula</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" id="teacherMode"><span>◉</span> Modo docente</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Ajustes</button>
+        <div class="sidebar-foot">Seus dados permanecem neste dispositivo.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>Área do professor</span><b>/</b><strong id="pageCrumb">Hoje</strong></div>
+        <div class="top-actions">
+          <span class="local-indicator"><i></i> Salvamento local ativo</span>
+          <button class="icon-button" data-page="settings" aria-label="Configurações">⚙</button>
+        </div>
+      </header>
+      <section id="mainContent" class="content-area" tabindex="-1"></section>
+    </main>
+  </div>
+
+  <dialog id="appModal" class="app-modal">
+    <form method="dialog" class="modal-form" id="modalForm">
+      <div class="modal-head"><div><small id="modalEyebrow">GESTÃO DOCENTE</small><h2 id="modalTitle">Novo registro</h2></div><button class="close-modal" value="cancel" aria-label="Fechar">×</button></div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
